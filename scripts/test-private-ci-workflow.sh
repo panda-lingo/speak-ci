@@ -332,6 +332,14 @@ dashboard_fonts_step="$(workflow_step "$browser_sites_block" 'Install dashboard 
 require 'Dashboard CJK fonts' "if: matrix.name == 'momentum' || matrix.name == 'dashboard'" "$dashboard_fonts_step"
 require 'Dashboard CJK fonts' 'sudo apt-get install -y --no-install-recommends fonts-noto-cjk' "$dashboard_fonts_step"
 
+speak_up_evidence_step="$(workflow_step "$browser_sites_block" 'Upload Speak Up browser evidence')"
+require 'Speak Up browser evidence' "if: always() && matrix.name == 'speak-up'" "$speak_up_evidence_step"
+require 'Speak Up browser evidence' 'uses: actions/upload-artifact@v7' "$speak_up_evidence_step"
+require 'Speak Up browser evidence' 'name: speak-up-browser-attempt-${{ github.run_attempt }}' "$speak_up_evidence_step"
+require 'Speak Up browser evidence' 'path: web/test-results' "$speak_up_evidence_step"
+require 'Speak Up browser evidence' 'retention-days: 7' "$speak_up_evidence_step"
+require 'Speak Up CJK fonts' "matrix.name == 'speak-up'" "$dashboard_fonts_step"
+
 canvas_evidence_step="$(workflow_step "$browser_sites_block" 'Upload Canvas browser evidence')"
 require 'Canvas browser evidence' "if: always() && startsWith(matrix.name, 'canvas')" "$canvas_evidence_step"
 require 'Canvas browser evidence' 'uses: actions/upload-artifact@v7' "$canvas_evidence_step"
@@ -387,6 +395,7 @@ if ! grep -Fq "if: always() && (startsWith(matrix.name, 'tutoring') || matrix.na
 fi
 expected_web_site_matrix="$(cat <<'EOF'
 dashboard|tests/dashboard-overview.e2e.spec.ts
+speak-up|tests/speak-up-play.e2e.spec.ts
 suite-shells|tests/standalone-sites-shells.e2e.spec.ts
 suite-quota|tests/standalone-sites-quota.e2e.spec.ts
 suite-pet|tests/standalone-sites-pet.e2e.spec.ts

@@ -309,12 +309,12 @@ done
 
 require 'Momentum browser evidence' "if: always() && matrix.name == 'momentum'" "$(cat "$browser_workflow")"
 require 'Momentum browser evidence' 'name: momentum-browser-attempt-${{ github.run_attempt }}' "$(cat "$browser_workflow")"
-require 'Momentum CJK fonts' 'sudo apt-get install -y --no-install-recommends fonts-noto-cjk' "$(cat "$browser_workflow")"
+require 'Momentum CJK fonts' 'run: ../scripts/ci-install-cjk-fonts.sh' "$(cat "$browser_workflow")"
 
 browser_sites_block="$(workflow_job "$browser_workflow" test-web-sites)"
 require 'Mock-site compiler selection' 'PLAYWRIGHT_MOCK_TURBOPACK: "1"' "$(workflow_step "$browser_sites_block" 'Run mock-site browser shard')"
 pwa_fonts_step="$(workflow_step "$(workflow_job "$browser_workflow" test-web-base-path)" 'Install PWA CJK fonts')"
-require 'PWA CJK fonts' 'sudo apt-get install -y --no-install-recommends fonts-noto-cjk' "$pwa_fonts_step"
+require 'PWA CJK fonts' 'run: ../scripts/ci-install-cjk-fonts.sh' "$pwa_fonts_step"
 base_path_build_step="$(workflow_step "$(workflow_job "$browser_workflow" test-web-base-path)" 'Build production subpath image')"
 require 'Base-path cache consumer' 'cache-from: type=gha,scope=web' "$base_path_build_step"
 if grep -Fq 'cache-to:' <<< "$base_path_build_step"; then
@@ -330,7 +330,7 @@ require 'Dashboard browser evidence' 'path: web/test-results' "$dashboard_eviden
 require 'Dashboard browser evidence' 'retention-days: 7' "$dashboard_evidence_step"
 dashboard_fonts_step="$(workflow_step "$browser_sites_block" 'Install dashboard and Momentum CJK fonts')"
 require 'Dashboard CJK fonts' "if: matrix.name == 'momentum' || matrix.name == 'dashboard'" "$dashboard_fonts_step"
-require 'Dashboard CJK fonts' 'sudo apt-get install -y --no-install-recommends fonts-noto-cjk' "$dashboard_fonts_step"
+require 'Dashboard CJK fonts' 'run: ../scripts/ci-install-cjk-fonts.sh' "$dashboard_fonts_step"
 
 speak_up_evidence_step="$(workflow_step "$browser_sites_block" 'Upload Speak Up browser evidence')"
 require 'Speak Up browser evidence' "if: always() && startsWith(matrix.name, 'speak-up')" "$speak_up_evidence_step"

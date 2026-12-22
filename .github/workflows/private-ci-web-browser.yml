@@ -188,9 +188,7 @@ jobs:
 
       - name: Install dashboard and Momentum CJK fonts
         if: matrix.name == 'momentum' || matrix.name == 'dashboard' || startsWith(matrix.name, 'canvas') || matrix.name == 'suite-pet-discovery' || startsWith(matrix.name, 'exchange') || startsWith(matrix.name, 'speak-up')
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+        run: ../scripts/ci-install-cjk-fonts.sh
 
       - name: Run mock-site browser shard
         env:
@@ -330,9 +328,7 @@ jobs:
         run: '"${{ steps.setup-chrome.outputs.chrome-path }}" --version'
 
       - name: Install PWA CJK fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+        run: ../scripts/ci-install-cjk-fonts.sh
 
       - name: Run production subpath image e2e
         env:

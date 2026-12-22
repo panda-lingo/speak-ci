@@ -14,7 +14,7 @@ the concurrent Reader warmup, desktop compiler, practice/PDF readiness, and
 production build-worker policies; source matrix parity remains required.
 Base-path verification consumes the shared web image cache without exporting
 it again; the gated production image build remains the cache writer.
-All 45 mock-site CI owners select `PLAYWRIGHT_MOCK_TURBOPACK=1`.
+All 46 mock-site CI owners select `PLAYWRIGHT_MOCK_TURBOPACK=1`.
 The source supplies their owned Turbopack server, browser-only builtin
 fallbacks, and finite-worker continuity inside the existing test/job limits.
 
@@ -49,11 +49,13 @@ and always retain their screenshots. The discovery artifact is named
 `pet-onboarding-browser-attempt-*`. Source/adapter matrix and aggregate spec
 contracts preserve every scenario exactly once, including all three languages.
 
-Speak Up adds the `speak-up` browser shard mirrored from the exact Speak source
-commit. Its `speak-up-play.e2e.spec.ts` scenarios speak through a simulated
-microphone, recognizer and synthesizer instead of real devices or speech
-services. The job installs Noto CJK fonts for the four learning languages and
-always uploads `speak-up-browser-attempt-*` evidence.
+Speak Up adds two browser shards mirrored from the exact Speak source commit, so
+each finishes well inside its nine minutes: `speak-up` runs the stage itself
+(`speak-up-play.e2e.spec.ts`) and `speak-up-everywhere` runs every other place a
+learner speaks (`speak-up-everywhere.e2e.spec.ts`). Their scenarios speak through
+a simulated microphone, recognizer and synthesizer instead of real devices or
+speech services. Both jobs install Noto CJK fonts for the four learning languages
+and always upload `speak-up-browser-<shard>-attempt-*` evidence.
 
 Momentum adds responsive planner and voice browser coverage. The dedicated shard
 checks calendar/Gantt/list, baseline/change/actual, recurrence, resources, and habit
@@ -130,7 +132,8 @@ lifecycles:
 | Matrix row | Source specs |
 | --- | --- |
 | `dashboard` | `dashboard-overview.e2e.spec.ts` (recorded metrics, suggestions, plans, account isolation, localized responsive layouts) |
-| `speak-up` | `speak-up-play.e2e.spec.ts` (Speak Up voice play with a simulated microphone, recognizer and synthesizer) |
+| `speak-up` | `speak-up-play.e2e.spec.ts` (the Speak Up stage with a simulated microphone, recognizer and synthesizer) |
+| `speak-up-everywhere` | `speak-up-everywhere.e2e.spec.ts` (first visit, Today, landing, shell, Say it aloud, Reader and Practice with the same simulated voice) |
 | `suite-shells` | `standalone-sites-shells.e2e.spec.ts` |
 | `suite-quota` | `standalone-sites-quota.e2e.spec.ts` |
 | `suite-pet` | `standalone-sites-pet.e2e.spec.ts` |

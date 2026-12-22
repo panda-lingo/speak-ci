@@ -66,6 +66,8 @@ jobs:
             specs: tests/dashboard-overview.e2e.spec.ts
           - name: speak-up
             specs: tests/speak-up-play.e2e.spec.ts
+          - name: speak-up-fit
+            specs: tests/speak-up-fit.e2e.spec.ts
           - name: speak-up-everywhere
             specs: tests/speak-up-everywhere.e2e.spec.ts
           - name: suite-shells

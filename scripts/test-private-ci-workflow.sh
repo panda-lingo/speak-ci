@@ -396,6 +396,7 @@ fi
 expected_web_site_matrix="$(cat <<'EOF'
 dashboard|tests/dashboard-overview.e2e.spec.ts
 speak-up|tests/speak-up-play.e2e.spec.ts
+speak-up-fit|tests/speak-up-fit.e2e.spec.ts
 speak-up-everywhere|tests/speak-up-everywhere.e2e.spec.ts
 suite-shells|tests/standalone-sites-shells.e2e.spec.ts
 suite-quota|tests/standalone-sites-quota.e2e.spec.ts

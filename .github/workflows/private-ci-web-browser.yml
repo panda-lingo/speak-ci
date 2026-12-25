@@ -70,6 +70,12 @@ jobs:
             specs: tests/speak-up-fit.e2e.spec.ts
           - name: speak-up-everywhere
             specs: tests/speak-up-everywhere.e2e.spec.ts
+          - name: rooms
+            specs: tests/rooms.e2e.spec.ts
+            room: true
+          - name: rooms-doorways
+            specs: tests/rooms-doorways.e2e.spec.ts
+            room: true
           - name: suite-shells
             specs: tests/standalone-sites-shells.e2e.spec.ts
           - name: suite-quota

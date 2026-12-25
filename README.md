@@ -63,7 +63,9 @@ Speak's product pages are being rebuilt as rooms of one house. The front page of
 room has a spec of its own, `<room>-room.e2e.spec.ts`, in the shard that already owns
 the product. That shard says `room: true` in the matrix, which installs Noto CJK
 fonts and always uploads `room-browser-<shard>-attempt-*` evidence. The contract
-compares this key with the Speak source as well.
+compares this key with the Speak source as well. Two shards hold what all rooms share:
+`rooms` tries the house's own pieces in one room, and `rooms-doorways` opens the front
+page of every rebuilt room at every size.
 
 Momentum adds responsive planner and voice browser coverage. The dedicated shard
 checks calendar/Gantt/list, baseline/change/actual, recurrence, resources, and habit
@@ -143,6 +145,8 @@ lifecycles:
 | `speak-up` | `speak-up-play.e2e.spec.ts` (the Speak Up stage with a simulated microphone, recognizer and synthesizer) |
 | `speak-up-fit` | `speak-up-fit.e2e.spec.ts` (the same stage under reduced motion, by keyboard, on short phones and phones on their side, and with 200% text) |
 | `speak-up-everywhere` | `speak-up-everywhere.e2e.spec.ts` (first visit, Today, landing, shell, Say it aloud, Reader and Practice with the same simulated voice) |
+| `rooms` | `rooms.e2e.spec.ts` (the night card, the house in the header, dialogs, the passport's house and passing messages) |
+| `rooms-doorways` | `rooms-doorways.e2e.spec.ts` (the front page of every rebuilt room at every size and with 200% text) |
 | `suite-shells` | `standalone-sites-shells.e2e.spec.ts` |
 | `suite-quota` | `standalone-sites-quota.e2e.spec.ts` |
 | `suite-pet` | `standalone-sites-pet.e2e.spec.ts` |

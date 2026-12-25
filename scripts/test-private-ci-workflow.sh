@@ -398,6 +398,8 @@ dashboard|tests/dashboard-overview.e2e.spec.ts
 speak-up|tests/speak-up-play.e2e.spec.ts
 speak-up-fit|tests/speak-up-fit.e2e.spec.ts
 speak-up-everywhere|tests/speak-up-everywhere.e2e.spec.ts
+rooms|tests/rooms.e2e.spec.ts|room
+rooms-doorways|tests/rooms-doorways.e2e.spec.ts|room
 suite-shells|tests/standalone-sites-shells.e2e.spec.ts
 suite-quota|tests/standalone-sites-quota.e2e.spec.ts
 suite-pet|tests/standalone-sites-pet.e2e.spec.ts

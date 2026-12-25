@@ -59,6 +59,12 @@ of real devices or speech services. All three jobs install Noto CJK fonts for th
 four learning languages and always upload `speak-up-browser-<shard>-attempt-*`
 evidence.
 
+Speak's product pages are being rebuilt as rooms of one house. The front page of a
+room has a spec of its own, `<room>-room.e2e.spec.ts`, in the shard that already owns
+the product. That shard says `room: true` in the matrix, which installs Noto CJK
+fonts and always uploads `room-browser-<shard>-attempt-*` evidence. The contract
+compares this key with the Speak source as well.
+
 Momentum adds responsive planner and voice browser coverage. The dedicated shard
 checks calendar/Gantt/list, baseline/change/actual, recurrence, resources, and habit
 challenges. The existing SQLite/PostgreSQL full-stack journey also verifies real
@@ -166,7 +172,7 @@ lifecycles:
 | `language-graphics` | `graphic-books-language.e2e.spec.ts` (native illustrated-book creation and narration lifecycle) |
 | `voice-agent` | `voice-agent-page.e2e.spec.ts` |
 | `creative-music` | `music-page.e2e.spec.ts` |
-| `creative-graphics` | `graphic-book-workspace.e2e.spec.ts` |
+| `creative-graphics` | `graphic-book-workspace.e2e.spec.ts`, `graphic-books-room.e2e.spec.ts` (how a book is made and read, and the front page of its room) |
 | `creative-admin` | `admin-plan-mm-gateway.e2e.spec.ts`, `admin-live-provider.e2e.spec.ts` (provider defaults and persistence at 375, 768, and 1440 pixels) |
 | `reader-selection` | `reader-selection-visual-explanation.e2e.spec.ts` |
 | `memory` | `memory-workspace.e2e.spec.ts` |

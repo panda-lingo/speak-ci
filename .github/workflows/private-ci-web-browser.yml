@@ -129,7 +129,8 @@ jobs:
           - name: creative-music
             specs: tests/music-page.e2e.spec.ts
           - name: creative-graphics
-            specs: tests/graphic-book-workspace.e2e.spec.ts
+            specs: tests/graphic-book-workspace.e2e.spec.ts tests/graphic-books-room.e2e.spec.ts
+            room: true
           - name: creative-admin
             specs: tests/admin-plan-mm-gateway.e2e.spec.ts tests/admin-live-provider.e2e.spec.ts
           - name: reader-selection
@@ -189,7 +190,7 @@ jobs:
         run: '"${{ steps.setup-chrome.outputs.chrome-path }}" --version'
 
       - name: Install dashboard and Momentum CJK fonts
-        if: matrix.name == 'momentum' || matrix.name == 'dashboard' || startsWith(matrix.name, 'canvas') || matrix.name == 'suite-pet-discovery' || startsWith(matrix.name, 'exchange') || startsWith(matrix.name, 'speak-up')
+        if: matrix.name == 'momentum' || matrix.name == 'dashboard' || startsWith(matrix.name, 'canvas') || matrix.name == 'suite-pet-discovery' || startsWith(matrix.name, 'exchange') || startsWith(matrix.name, 'speak-up') || matrix.room
         run: ../scripts/ci-install-cjk-fonts.sh
 
       - name: Run mock-site browser shard
@@ -258,6 +259,15 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: speak-up-browser-${{ matrix.name }}-attempt-${{ github.run_attempt }}
+          path: web/test-results
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload room browser evidence
+        if: always() && matrix.room
+        uses: actions/upload-artifact@v7
+        with:
+          name: room-browser-${{ matrix.name }}-attempt-${{ github.run_attempt }}
           path: web/test-results
           if-no-files-found: ignore
           retention-days: 7

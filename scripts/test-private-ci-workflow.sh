@@ -368,19 +368,19 @@ require 'Panda onboarding CJK fonts' "matrix.name == 'suite-pet-discovery'" "$da
 # both missing coverage and accidental duplicate/aggregate execution.
 web_site_matrix() {
   workflow_job "$1" test-web-sites | awk '
-  /^          - name: / {
-    name = $0
-    sub(/^          - name: /, "", name)
-    next
-  }
-  /^            specs: / && name != "" {
-    specs = $0
-    sub(/^            specs: /, "", specs)
-    print name "|" specs
-    name = ""
-  }
+  /^          - name: / { if (line) print line; line = ""; name = $3 }
+  /^            specs: / && name { sub(/^            specs: /, ""); line = name "|" $0; name = "" }
+  /^            room: true$/ && line { line = line "|room" }
+  END { if (line) print line }
 '
 }
+
+room_evidence_step="$(workflow_step "$browser_sites_block" 'Upload room browser evidence')"
+require 'Room browser evidence' 'if: always() && matrix.room' "$room_evidence_step"
+require 'Room browser evidence' 'uses: actions/upload-artifact@v7' "$room_evidence_step"
+require 'Room browser evidence' 'name: room-browser-${{ matrix.name }}-attempt-${{ github.run_attempt }}' "$room_evidence_step"
+require 'Room browser evidence' 'path: web/test-results' "$room_evidence_step"
+require 'Room CJK fonts' '|| matrix.room' "$dashboard_fonts_step"
 
 exchange_evidence_step="$(workflow_step "$browser_sites_block" 'Upload language exchange browser evidence')"
 require 'Exchange browser evidence' "if: always() && startsWith(matrix.name, 'exchange')" "$exchange_evidence_step"
@@ -427,7 +427,7 @@ language-live-controls|tests/live-control-prompts.e2e.spec.ts
 language-graphics|tests/graphic-books-language.e2e.spec.ts
 voice-agent|tests/voice-agent-page.e2e.spec.ts
 creative-music|tests/music-page.e2e.spec.ts
-creative-graphics|tests/graphic-book-workspace.e2e.spec.ts
+creative-graphics|tests/graphic-book-workspace.e2e.spec.ts tests/graphic-books-room.e2e.spec.ts|room
 creative-admin|tests/admin-plan-mm-gateway.e2e.spec.ts tests/admin-live-provider.e2e.spec.ts
 reader-selection|tests/reader-selection-visual-explanation.e2e.spec.ts
 memory|tests/memory-workspace.e2e.spec.ts

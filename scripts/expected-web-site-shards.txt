@@ -1,0 +1,52 @@
+dashboard|tests/dashboard-overview.e2e.spec.ts
+speak-up|tests/speak-up-play.e2e.spec.ts
+speak-up-fit|tests/speak-up-fit.e2e.spec.ts
+speak-up-everywhere|tests/speak-up-everywhere.e2e.spec.ts
+rooms|tests/rooms.e2e.spec.ts|room
+rooms-doorways|tests/rooms-doorways.e2e.spec.ts|room
+suite-shells|tests/standalone-sites-shells.e2e.spec.ts
+suite-quota|tests/standalone-sites-quota.e2e.spec.ts
+suite-pet|tests/standalone-sites-pet.e2e.spec.ts
+suite-pet-discovery|tests/pet-onboarding-discovery.e2e.spec.ts
+suite-availability|tests/standalone-sites-availability.e2e.spec.ts
+suite-theme|tests/product-site-theme.e2e.spec.ts
+language|tests/dictionary-page.e2e.spec.ts tests/speech-grammar-results.e2e.spec.ts
+language-switching|tests/learning-language.e2e.spec.ts
+language-talk-review|tests/talk-review-language.e2e.spec.ts
+talk-room|tests/talk-room.e2e.spec.ts|room
+talk-room-inside|tests/talk-room-inside.e2e.spec.ts|room
+language-curriculum-zh|tests/learner-zh-language.e2e.spec.ts
+language-curriculum-ja|tests/learner-ja-language.e2e.spec.ts
+language-study|tests/study-language.e2e.spec.ts
+language-games|tests/games-language.e2e.spec.ts
+language-practice|tests/practice-language.e2e.spec.ts
+language-pet|tests/pet-language.e2e.spec.ts
+language-exam|tests/exam-language.e2e.spec.ts
+exam-room|tests/exam-room.e2e.spec.ts|room
+language-music|tests/music-language.e2e.spec.ts
+language-community|tests/community-language.e2e.spec.ts
+language-memory|tests/memory-language.e2e.spec.ts
+language-feeds|tests/feeds-language.e2e.spec.ts
+language-agent|tests/agent-language.e2e.spec.ts
+language-setup|tests/setup-language.e2e.spec.ts
+language-admin-overview|tests/admin-overview-language.e2e.spec.ts
+language-admin-settings|tests/admin-settings-language.e2e.spec.ts
+language-admin-prompts|tests/admin-prompt-language.e2e.spec.ts
+language-live-controls|tests/live-control-prompts.e2e.spec.ts
+language-graphics|tests/graphic-books-language.e2e.spec.ts
+voice-agent|tests/voice-agent-page.e2e.spec.ts
+creative-music|tests/music-page.e2e.spec.ts
+creative-graphics|tests/graphic-book-workspace.e2e.spec.ts tests/graphic-books-room.e2e.spec.ts|room
+creative-admin|tests/admin-plan-mm-gateway.e2e.spec.ts tests/admin-live-provider.e2e.spec.ts
+reader-selection|tests/reader-selection-visual-explanation.e2e.spec.ts
+memory|tests/memory-workspace.e2e.spec.ts
+momentum|tests/momentum-page.e2e.spec.ts tests/momentum-voice-page.e2e.spec.ts
+canvas|tests/canvas-page.e2e.spec.ts
+canvas-voice|tests/canvas-voice-page.e2e.spec.ts
+memos|tests/memos-room.e2e.spec.ts|room
+exchange|tests/exchange-page.e2e.spec.ts tests/exchange-reminders.e2e.spec.ts
+exchange-room|tests/exchange-room.e2e.spec.ts
+tutoring|tests/tutoring-page.e2e.spec.ts
+tutoring-classroom|tests/tutoring-classroom.e2e.spec.ts tests/tutoring-classroom-upload.e2e.spec.ts
+tutoring-assignments|tests/tutoring-assignments.e2e.spec.ts
+media-compression|tests/media-upload-compression.e2e.spec.ts tests/exam-media-upload.e2e.spec.ts

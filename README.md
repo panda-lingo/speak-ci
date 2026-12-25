@@ -128,7 +128,8 @@ exceptions, and artifact contracts otherwise remain synchronized with
 The dispatcher sparsely checks out the source browser workflow at the exact
 requested Speak ref. `scripts/test-private-ci-workflow.sh` compares that live
 source matrix with the private adapter and also enforces the current browser
-ownership map, making source-only additions a failing parity check.
+ownership map (`scripts/expected-web-site-shards.txt`), making source-only
+additions a failing parity check.
 
 An adapter push-triggered run follows the matching branch name in Speak (for
 example, `main`), not a feature branch's latest checkpoint. While a feature
@@ -156,6 +157,8 @@ lifecycles:
 | `language` | `dictionary-page.e2e.spec.ts`, `speech-grammar-results.e2e.spec.ts` |
 | `language-switching` | `learning-language.e2e.spec.ts` (Chinese/Japanese selection, enrollment, persistence, guest isolation, responsive UI) |
 | `language-talk-review` | `talk-review-language.e2e.spec.ts` (persisted review metrics and owned audio at four widths) |
+| `talk-room` | `talk-room.e2e.spec.ts` (the way into a conversation: its doors, scenes, kept conversations and getting ready) |
+| `talk-room-inside` | `talk-room-inside.e2e.spec.ts` (the conversation, its review, and every size) |
 | `language-curriculum-zh` | `learner-zh-language.e2e.spec.ts` (Chinese native vocabulary, grammar, dictionary, and practice) |
 | `language-curriculum-ja` | `learner-ja-language.e2e.spec.ts` (Japanese native vocabulary, grammar, dictionary, and practice) |
 | `language-study` | `study-language.e2e.spec.ts` (native SRS review and adaptive learning controls) |
@@ -163,9 +166,10 @@ lifecycles:
 | `language-practice` | `practice-language.e2e.spec.ts` (82 native topics, adaptive practice text, date/phrase handling, responsive controls) |
 | `language-pet` | `pet-language.e2e.spec.ts` (native Panda guidance, responsive controls, deferred voice startup) |
 | `language-exam` | `exam-language.e2e.spec.ts` (native authored practice preview, responses, submission, progress and retry controls) |
+| `exam-room` | `exam-room.e2e.spec.ts` (answers that are never lost, results, the library and every size) |
 | `language-music` | `music-language.e2e.spec.ts` (native music-learning controls and responsive learning feedback) |
 | `language-community` | `community-language.e2e.spec.ts` (native shared-content/feedback workflows and deferred-search isolation) |
-| `language-memory` | `memory-language.e2e.spec.ts`, `memos-language.e2e.spec.ts` (native private memory and authored memo workflows) |
+| `language-memory` | `memory-language.e2e.spec.ts` (native private memory workflows) |
 | `language-feeds` | `feeds-language.e2e.spec.ts` (native feed inbox, article, speech, and configuration) |
 | `language-agent` | `agent-language.e2e.spec.ts` (native learner/admin connectors, tasks, schedules, and stale-response guards) |
 | `language-setup` | `setup-language.e2e.spec.ts` (native initial administrator and TOTP recovery) |
@@ -183,7 +187,7 @@ lifecycles:
 | `momentum` | `momentum-page.e2e.spec.ts`, `momentum-voice-page.e2e.spec.ts` |
 | `canvas` | `canvas-page.e2e.spec.ts` (notebooks, multimedia, and responsive evidence) |
 | `canvas-voice` | `canvas-voice-page.e2e.spec.ts` (voice controls and responsive evidence) |
-| `memos` | `memos-page.e2e.spec.ts` |
+| `memos` | `memos-room.e2e.spec.ts` (writing by speaking, pages, private pages and every size, in four languages) |
 | `tutoring` | `tutoring-page.e2e.spec.ts` |
 | `tutoring-classroom` | `tutoring-classroom.e2e.spec.ts`, `tutoring-classroom-upload.e2e.spec.ts` (shared lessons and compressed upload UI at four widths) |
 | `tutoring-assignments` | `tutoring-assignments.e2e.spec.ts` (student publication, member acceptance, payment handoff) |

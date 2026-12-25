@@ -15,6 +15,8 @@ language-switching|tests/learning-language.e2e.spec.ts
 language-talk-review|tests/talk-review-language.e2e.spec.ts
 talk-room|tests/talk-room.e2e.spec.ts|room
 talk-room-inside|tests/talk-room-inside.e2e.spec.ts|room
+vocabulary-room|tests/vocabulary-room.e2e.spec.ts|room
+reviews-room|tests/reviews-room.e2e.spec.ts|room
 language-curriculum-zh|tests/learner-zh-language.e2e.spec.ts
 language-curriculum-ja|tests/learner-ja-language.e2e.spec.ts
 language-study|tests/study-language.e2e.spec.ts
@@ -25,7 +27,6 @@ language-exam|tests/exam-language.e2e.spec.ts
 exam-room|tests/exam-room.e2e.spec.ts|room
 language-music|tests/music-language.e2e.spec.ts
 language-community|tests/community-language.e2e.spec.ts
-language-memory|tests/memory-language.e2e.spec.ts
 language-feeds|tests/feeds-language.e2e.spec.ts
 language-agent|tests/agent-language.e2e.spec.ts
 language-setup|tests/setup-language.e2e.spec.ts
@@ -39,7 +40,8 @@ creative-music|tests/music-page.e2e.spec.ts
 creative-graphics|tests/graphic-book-workspace.e2e.spec.ts tests/graphic-books-room.e2e.spec.ts|room
 creative-admin|tests/admin-plan-mm-gateway.e2e.spec.ts tests/admin-live-provider.e2e.spec.ts
 reader-selection|tests/reader-selection-visual-explanation.e2e.spec.ts
-memory|tests/memory-workspace.e2e.spec.ts
+memory|tests/memory-room.e2e.spec.ts|room
+memory-behind|tests/memory-room-behind.e2e.spec.ts|room
 momentum|tests/momentum-page.e2e.spec.ts tests/momentum-voice-page.e2e.spec.ts
 canvas|tests/canvas-page.e2e.spec.ts
 canvas-voice|tests/canvas-voice-page.e2e.spec.ts

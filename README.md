@@ -159,6 +159,8 @@ lifecycles:
 | `language-talk-review` | `talk-review-language.e2e.spec.ts` (persisted review metrics and owned audio at four widths) |
 | `talk-room` | `talk-room.e2e.spec.ts` (the way into a conversation: its doors, scenes, kept conversations and getting ready) |
 | `talk-room-inside` | `talk-room-inside.e2e.spec.ts` (the conversation, its review, and every size) |
+| `vocabulary-room` | `vocabulary-room.e2e.spec.ts` (words on a string, lists, and words for the level) |
+| `reviews-room` | `reviews-room.e2e.spec.ts` (the stack that waits, a review, and its end) |
 | `language-curriculum-zh` | `learner-zh-language.e2e.spec.ts` (Chinese native vocabulary, grammar, dictionary, and practice) |
 | `language-curriculum-ja` | `learner-ja-language.e2e.spec.ts` (Japanese native vocabulary, grammar, dictionary, and practice) |
 | `language-study` | `study-language.e2e.spec.ts` (native SRS review and adaptive learning controls) |
@@ -169,7 +171,6 @@ lifecycles:
 | `exam-room` | `exam-room.e2e.spec.ts` (answers that are never lost, results, the library and every size) |
 | `language-music` | `music-language.e2e.spec.ts` (native music-learning controls and responsive learning feedback) |
 | `language-community` | `community-language.e2e.spec.ts` (native shared-content/feedback workflows and deferred-search isolation) |
-| `language-memory` | `memory-language.e2e.spec.ts` (native private memory workflows) |
 | `language-feeds` | `feeds-language.e2e.spec.ts` (native feed inbox, article, speech, and configuration) |
 | `language-agent` | `agent-language.e2e.spec.ts` (native learner/admin connectors, tasks, schedules, and stale-response guards) |
 | `language-setup` | `setup-language.e2e.spec.ts` (native initial administrator and TOTP recovery) |
@@ -183,7 +184,8 @@ lifecycles:
 | `creative-graphics` | `graphic-book-workspace.e2e.spec.ts`, `graphic-books-room.e2e.spec.ts` (how a book is made and read, and the front page of its room) |
 | `creative-admin` | `admin-plan-mm-gateway.e2e.spec.ts`, `admin-live-provider.e2e.spec.ts` (provider defaults and persistence at 375, 768, and 1440 pixels) |
 | `reader-selection` | `reader-selection-visual-explanation.e2e.spec.ts` |
-| `memory` | `memory-workspace.e2e.spec.ts` |
+| `memory` | `memory-room.e2e.spec.ts` (painting a day, the album, and what the learner told) |
+| `memory-behind` | `memory-room-behind.e2e.spec.ts` (notes, rules, every state and every size) |
 | `momentum` | `momentum-page.e2e.spec.ts`, `momentum-voice-page.e2e.spec.ts` |
 | `canvas` | `canvas-page.e2e.spec.ts` (notebooks, multimedia, and responsive evidence) |
 | `canvas-voice` | `canvas-voice-page.e2e.spec.ts` (voice controls and responsive evidence) |

@@ -100,6 +100,12 @@ jobs:
           - name: talk-room-inside
             specs: tests/talk-room-inside.e2e.spec.ts
             room: true
+          - name: vocabulary-room
+            specs: tests/vocabulary-room.e2e.spec.ts
+            room: true
+          - name: reviews-room
+            specs: tests/reviews-room.e2e.spec.ts
+            room: true
           - name: language-curriculum-zh
             specs: tests/learner-zh-language.e2e.spec.ts
           - name: language-curriculum-ja
@@ -121,8 +127,6 @@ jobs:
             specs: tests/music-language.e2e.spec.ts
           - name: language-community
             specs: tests/community-language.e2e.spec.ts
-          - name: language-memory
-            specs: tests/memory-language.e2e.spec.ts
           - name: language-feeds
             specs: tests/feeds-language.e2e.spec.ts
           - name: language-agent
@@ -151,7 +155,11 @@ jobs:
           - name: reader-selection
             specs: tests/reader-selection-visual-explanation.e2e.spec.ts
           - name: memory
-            specs: tests/memory-workspace.e2e.spec.ts
+            specs: tests/memory-room.e2e.spec.ts
+            room: true
+          - name: memory-behind
+            specs: tests/memory-room-behind.e2e.spec.ts
+            room: true
           - name: momentum
             specs: tests/momentum-page.e2e.spec.ts tests/momentum-voice-page.e2e.spec.ts
           - name: canvas
